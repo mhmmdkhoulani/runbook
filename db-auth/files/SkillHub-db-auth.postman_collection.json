@@ -84,7 +84,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{URL}}api/v1/workshops?level=beginner&price[lte]=150",
+              "raw": "{{URL}}api/v1/workshops?level=beginner&maxPrice=150",
               "host": [
                 "{{URL}}"
               ],
@@ -99,7 +99,7 @@
                   "value": "beginner"
                 },
                 {
-                  "key": "price[lte]",
+                  "key": "maxPrice",
                   "value": "150"
                 }
               ]
@@ -113,7 +113,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{URL}}api/v1/workshops?ratingsAverage[gte]=4.9",
+              "raw": "{{URL}}api/v1/workshops?minRating=4.9",
               "host": [
                 "{{URL}}"
               ],
@@ -124,7 +124,7 @@
               ],
               "query": [
                 {
-                  "key": "ratingsAverage[gte]",
+                  "key": "minRating",
                   "value": "4.9"
                 }
               ]
