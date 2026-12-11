@@ -1,8 +1,8 @@
 {
   "info": {
-    "name": "SkillHub: Mongoose, errors, auth and data modelling",
+    "name": "Library API: Mongoose, errors, auth and data modelling",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Requests for the db-auth runbook. Create an environment with URL = http://127.0.0.1:3000/ and an empty jwt variable. Login and signup save the token in jwt."
+    "description": "Requests for the db-auth runbook. Create an environment with URL = http://127.0.0.1:3000/ and an empty jwt variable. Login and signup save the token in jwt. Every user has the password test1234."
   },
   "variable": [
     {
@@ -15,63 +15,63 @@
       "name": "Part 1: Mongoose",
       "item": [
         {
-          "name": "Get all workshops",
+          "name": "Get all books",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{URL}}api/v1/workshops",
+              "raw": "{{URL}}api/v1/books",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops"
+                "books"
               ]
             },
             "description": ""
           }
         },
         {
-          "name": "Get one workshop",
+          "name": "Get one book (The Glass Dragon)",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{URL}}api/v1/workshops/5c88fa8cf4afda39709c2003",
+              "raw": "{{URL}}api/v1/books/66b000000000000000000003",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops",
-                "5c88fa8cf4afda39709c2003"
+                "books",
+                "66b000000000000000000003"
               ]
             },
             "description": ""
           }
         },
         {
-          "name": "Filter: beginner",
+          "name": "Filter: fantasy",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{URL}}api/v1/workshops?level=beginner",
+              "raw": "{{URL}}api/v1/books?genre=fantasy",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops"
+                "books"
               ],
               "query": [
                 {
-                  "key": "level",
-                  "value": "beginner"
+                  "key": "genre",
+                  "value": "fantasy"
                 }
               ]
             },
@@ -79,28 +79,28 @@
           }
         },
         {
-          "name": "Filter: beginner, price ≤ 150",
+          "name": "Filter: fantasy, at most 550 pages",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{URL}}api/v1/workshops?level=beginner&maxPrice=150",
+              "raw": "{{URL}}api/v1/books?genre=fantasy&maxPages=550",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops"
+                "books"
               ],
               "query": [
                 {
-                  "key": "level",
-                  "value": "beginner"
+                  "key": "genre",
+                  "value": "fantasy"
                 },
                 {
-                  "key": "maxPrice",
-                  "value": "150"
+                  "key": "maxPages",
+                  "value": "550"
                 }
               ]
             },
@@ -108,24 +108,24 @@
           }
         },
         {
-          "name": "Filter: rating ≥ 4.9",
+          "name": "Filter: rating 4.5 or more",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{URL}}api/v1/workshops?minRating=4.9",
+              "raw": "{{URL}}api/v1/books?minRating=4.5",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops"
+                "books"
               ],
               "query": [
                 {
                   "key": "minRating",
-                  "value": "4.9"
+                  "value": "4.5"
                 }
               ]
             },
@@ -133,24 +133,24 @@
           }
         },
         {
-          "name": "Sort: best rated, then cheapest",
+          "name": "Sort: best rated, then shortest",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{URL}}api/v1/workshops?sort=-ratingsAverage,price",
+              "raw": "{{URL}}api/v1/books?sort=-ratingsAverage,pages",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops"
+                "books"
               ],
               "query": [
                 {
                   "key": "sort",
-                  "value": "-ratingsAverage,price"
+                  "value": "-ratingsAverage,pages"
                 }
               ]
             },
@@ -163,19 +163,19 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{URL}}api/v1/workshops?sort=price&page=2&limit=3",
+              "raw": "{{URL}}api/v1/books?sort=pages&page=2&limit=3",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops"
+                "books"
               ],
               "query": [
                 {
                   "key": "sort",
-                  "value": "price"
+                  "value": "pages"
                 },
                 {
                   "key": "page",
@@ -191,7 +191,7 @@
           }
         },
         {
-          "name": "Create workshop",
+          "name": "Create book",
           "request": {
             "method": "POST",
             "header": [
@@ -201,20 +201,20 @@
               }
             ],
             "url": {
-              "raw": "{{URL}}api/v1/workshops",
+              "raw": "{{URL}}api/v1/books",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops"
+                "books"
               ]
             },
-            "description": "From Part 3 on this needs an admin token.",
+            "description": "From Part 3 on this needs a librarian or admin token.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Clay Sculpture Night\",\n  \"duration\": 6,\n  \"maxSeats\": 10,\n  \"level\": \"beginner\",\n  \"price\": 99,\n  \"summary\": \"Draw the city\",\n  \"imageCover\": \"urban.jpg\"\n}",
+              "raw": "{\n  \"title\": \"The Paper Boat\",\n  \"isbn\": \"9780001004818\",\n  \"genre\": \"kids\",\n  \"pages\": 40,\n  \"year\": 2025,\n  \"totalCopies\": 3,\n  \"summary\": \"A paper boat sails down the street after the rain.\",\n  \"coverImage\": \"paper-boat.jpg\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -234,7 +234,7 @@
           }
         },
         {
-          "name": "Create secret workshop",
+          "name": "Create archived book",
           "request": {
             "method": "POST",
             "header": [
@@ -244,20 +244,20 @@
               }
             ],
             "url": {
-              "raw": "{{URL}}api/v1/workshops",
+              "raw": "{{URL}}api/v1/books",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops"
+                "books"
               ]
             },
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Secret Studio Tour\",\n  \"duration\": 6,\n  \"maxSeats\": 10,\n  \"level\": \"beginner\",\n  \"price\": 99,\n  \"summary\": \"Draw the city\",\n  \"imageCover\": \"urban.jpg\",\n  \"secret\": true\n}",
+              "raw": "{\n  \"title\": \"Old Atlas\",\n  \"isbn\": \"9780001005181\",\n  \"genre\": \"history\",\n  \"pages\": 40,\n  \"year\": 2025,\n  \"totalCopies\": 3,\n  \"summary\": \"A paper boat sails down the street after the rain.\",\n  \"coverImage\": \"paper-boat.jpg\",\n  \"archived\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -277,7 +277,7 @@
           }
         },
         {
-          "name": "Update workshop",
+          "name": "Update book (paste an id)",
           "request": {
             "method": "PATCH",
             "header": [
@@ -287,21 +287,21 @@
               }
             ],
             "url": {
-              "raw": "{{URL}}api/v1/workshops/5c88fa8cf4afda39709c2003",
+              "raw": "{{URL}}api/v1/books/:id",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops",
-                "5c88fa8cf4afda39709c2003"
+                "books",
+                ":id"
               ]
             },
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"price\": 89\n}",
+              "raw": "{\n  \"totalCopies\": 5\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -321,20 +321,20 @@
           }
         },
         {
-          "name": "Delete workshop",
+          "name": "Delete book (paste an id)",
           "request": {
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "{{URL}}api/v1/workshops/5c88fa8cf4afda39709c2003",
+              "raw": "{{URL}}api/v1/books/:id",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops",
-                "5c88fa8cf4afda39709c2003"
+                "books",
+                ":id"
               ]
             },
             "description": "",
@@ -361,20 +361,20 @@
               }
             ],
             "url": {
-              "raw": "{{URL}}api/v1/workshops",
+              "raw": "{{URL}}api/v1/books",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops"
+                "books"
               ]
             },
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Pot\",\n  \"duration\": 6,\n  \"maxSeats\": 10,\n  \"level\": \"expert\",\n  \"price\": -5,\n  \"summary\": \"Draw the city\",\n  \"imageCover\": \"urban.jpg\"\n}",
+              "raw": "{\n  \"title\": \"A\",\n  \"isbn\": \"9780001005181\",\n  \"genre\": \"poetry\",\n  \"pages\": 0,\n  \"year\": 2025,\n  \"totalCopies\": 3,\n  \"summary\": \"A paper boat sails down the street after the rain.\",\n  \"coverImage\": \"paper-boat.jpg\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -394,7 +394,7 @@
           }
         },
         {
-          "name": "Validation: custom",
+          "name": "Validation: custom (ISBN, copies)",
           "request": {
             "method": "POST",
             "header": [
@@ -404,20 +404,20 @@
               }
             ],
             "url": {
-              "raw": "{{URL}}api/v1/workshops",
+              "raw": "{{URL}}api/v1/books",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops"
+                "books"
               ]
             },
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Clay 101\",\n  \"duration\": 6,\n  \"maxSeats\": 10,\n  \"level\": \"beginner\",\n  \"price\": 99,\n  \"summary\": \"Draw the city\",\n  \"imageCover\": \"urban.jpg\",\n  \"priceDiscount\": 300\n}",
+              "raw": "{\n  \"title\": \"The Paper Boat\",\n  \"isbn\": \"9780001004810\",\n  \"genre\": \"kids\",\n  \"pages\": 40,\n  \"year\": 2025,\n  \"totalCopies\": 3,\n  \"summary\": \"A paper boat sails down the street after the rain.\",\n  \"coverImage\": \"paper-boat.jpg\",\n  \"availableCopies\": 9\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -466,14 +466,14 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{URL}}api/v1/workshops/abc",
+              "raw": "{{URL}}api/v1/books/abc",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops",
+                "books",
                 "abc"
               ]
             },
@@ -481,27 +481,27 @@
           }
         },
         {
-          "name": "Valid id, no workshop (404)",
+          "name": "Valid id, no book (404)",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{URL}}api/v1/workshops/5c88fa8cf4afda39709c2fff",
+              "raw": "{{URL}}api/v1/books/66b000000000000000000099",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops",
-                "5c88fa8cf4afda39709c2fff"
+                "books",
+                "66b000000000000000000099"
               ]
             },
             "description": ""
           }
         },
         {
-          "name": "Duplicate name (11000)",
+          "name": "Duplicate ISBN (11000)",
           "request": {
             "method": "POST",
             "header": [
@@ -511,20 +511,20 @@
               }
             ],
             "url": {
-              "raw": "{{URL}}api/v1/workshops",
+              "raw": "{{URL}}api/v1/books",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops"
+                "books"
               ]
             },
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Wheel Pottery\",\n  \"duration\": 6,\n  \"maxSeats\": 10,\n  \"level\": \"beginner\",\n  \"price\": 99,\n  \"summary\": \"Draw the city\",\n  \"imageCover\": \"urban.jpg\"\n}",
+              "raw": "{\n  \"title\": \"The Paper Boat\",\n  \"isbn\": \"9780001000377\",\n  \"genre\": \"kids\",\n  \"pages\": 40,\n  \"year\": 2025,\n  \"totalCopies\": 3,\n  \"summary\": \"A paper boat sails down the street after the rain.\",\n  \"coverImage\": \"paper-boat.jpg\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -544,7 +544,7 @@
           }
         },
         {
-          "name": "Invalid level on update",
+          "name": "Invalid genre on update",
           "request": {
             "method": "PATCH",
             "header": [
@@ -554,21 +554,21 @@
               }
             ],
             "url": {
-              "raw": "{{URL}}api/v1/workshops/5c88fa8cf4afda39709c2000",
+              "raw": "{{URL}}api/v1/books/66b000000000000000000001",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops",
-                "5c88fa8cf4afda39709c2000"
+                "books",
+                "66b000000000000000000001"
               ]
             },
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"level\": \"expert\"\n}",
+              "raw": "{\n  \"genre\": \"poetry\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -617,7 +617,7 @@
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Lina Saleh\",\n  \"email\": \"lina@example.com\",\n  \"password\": \"pass1234\",\n  \"passwordConfirm\": \"pass1234\"\n}",
+              "raw": "{\n  \"name\": \"Rami Khalil\",\n  \"email\": \"rami@example.com\",\n  \"password\": \"pass1234\",\n  \"passwordConfirm\": \"pass1234\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -662,7 +662,7 @@
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Omar\",\n  \"email\": \"omar@example.com\",\n  \"password\": \"pass1234\",\n  \"passwordConfirm\": \"pass1235\"\n}",
+              "raw": "{\n  \"name\": \"Rami\",\n  \"email\": \"rami2@example.com\",\n  \"password\": \"pass1234\",\n  \"passwordConfirm\": \"pass1235\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -672,7 +672,7 @@
           }
         },
         {
-          "name": "Log in as admin (Sara)",
+          "name": "Log in as Sara (admin)",
           "request": {
             "method": "POST",
             "header": [
@@ -801,52 +801,7 @@
           }
         },
         {
-          "name": "Log out",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{URL}}api/v1/users/logout",
-              "host": [
-                "{{URL}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "users",
-                "logout"
-              ]
-            },
-            "description": ""
-          }
-        }
-      ]
-    },
-    {
-      "name": "Part 4: Modelling data",
-      "item": [
-        {
-          "name": "Workshop with instructors and reviews",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{URL}}api/v1/workshops/5c88fa8cf4afda39709c2002",
-              "host": [
-                "{{URL}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "workshops",
-                "5c88fa8cf4afda39709c2002"
-              ]
-            },
-            "description": ""
-          }
-        },
-        {
-          "name": "Log in as a student (Lena)",
+          "name": "Log in as Lena (member)",
           "request": {
             "method": "POST",
             "header": [
@@ -891,7 +846,202 @@
           ]
         },
         {
-          "name": "Create review (body has the workshop)",
+          "name": "Delete a book as a member (403)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}api/v1/books/66b000000000000000000011",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "books",
+                "66b000000000000000000011"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Log in as Karim (librarian)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{URL}}api/v1/users/login",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "login"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"karim@example.com\",\n  \"password\": \"test1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('jwt', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete a book as a librarian (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}api/v1/books/66b000000000000000000011",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "books",
+                "66b000000000000000000011"
+              ]
+            },
+            "description": "Re-import afterwards to get the book back.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Log out",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}api/v1/users/logout",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "logout"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Part 4: Modelling data",
+      "item": [
+        {
+          "name": "Book with authors and reviews (Salt and Silence)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}api/v1/books/66b000000000000000000006",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "books",
+                "66b000000000000000000006"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Log in as Lena (member)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{URL}}api/v1/users/login",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "login"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"lena@example.com\",\n  \"password\": \"test1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('jwt', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create review (body has the book)",
           "request": {
             "method": "POST",
             "header": [
@@ -911,10 +1061,10 @@
                 "reviews"
               ]
             },
-            "description": "Before the import (4.8). After the import Lena already has a review of this workshop.",
+            "description": "Before the import (4.8). After the import Lena already has a review of this book.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"review\": \"Loved the wheel!\",\n  \"rating\": 5,\n  \"workshop\": \"5c88fa8cf4afda39709c2002\"\n}",
+              "raw": "{\n  \"review\": \"A dragon made of glass!\",\n  \"rating\": 5,\n  \"book\": \"66b000000000000000000003\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -963,7 +1113,7 @@
           }
         },
         {
-          "name": "Nested: create review for Watercolor Weekend",
+          "name": "Nested: review The Olive Tree House",
           "request": {
             "method": "POST",
             "header": [
@@ -973,22 +1123,22 @@
               }
             ],
             "url": {
-              "raw": "{{URL}}api/v1/workshops/5c88fa8cf4afda39709c2001/reviews",
+              "raw": "{{URL}}api/v1/books/66b000000000000000000001/reviews",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops",
-                "5c88fa8cf4afda39709c2001",
+                "books",
+                "66b000000000000000000001",
                 "reviews"
               ]
             },
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"review\": \"Lovely light\",\n  \"rating\": 4\n}",
+              "raw": "{\n  \"review\": \"Lovely family story\",\n  \"rating\": 4\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1008,20 +1158,20 @@
           }
         },
         {
-          "name": "Nested: reviews of Photography Basics",
+          "name": "Nested: reviews of The Olive Tree House",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{URL}}api/v1/workshops/5c88fa8cf4afda39709c2000/reviews",
+              "raw": "{{URL}}api/v1/books/66b000000000000000000001/reviews",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops",
-                "5c88fa8cf4afda39709c2000",
+                "books",
+                "66b000000000000000000001",
                 "reviews"
               ]
             },
@@ -1039,7 +1189,7 @@
           }
         },
         {
-          "name": "Log in as a student (Omar)",
+          "name": "Log in as Omar (member)",
           "request": {
             "method": "POST",
             "header": [
@@ -1084,7 +1234,7 @@
           ]
         },
         {
-          "name": "Omar reviews Wheel Pottery (rating changes)",
+          "name": "Omar reviews The Glass Dragon (rating changes)",
           "request": {
             "method": "POST",
             "header": [
@@ -1094,22 +1244,22 @@
               }
             ],
             "url": {
-              "raw": "{{URL}}api/v1/workshops/5c88fa8cf4afda39709c2002/reviews",
+              "raw": "{{URL}}api/v1/books/66b000000000000000000003/reviews",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops",
-                "5c88fa8cf4afda39709c2002",
+                "books",
+                "66b000000000000000000003",
                 "reviews"
               ]
             },
-            "description": "Send twice: the second time gives 400 You have already reviewed this workshop.",
+            "description": "Send twice: the second time gives 400 You have already reviewed this book.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"review\": \"Great teacher\",\n  \"rating\": 5\n}",
+              "raw": "{\n  \"review\": \"Wonderful world\",\n  \"rating\": 5\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1203,7 +1353,7 @@
           }
         },
         {
-          "name": "Users list as a student (403)",
+          "name": "Users list as a member (403)",
           "request": {
             "method": "GET",
             "header": [],
@@ -1232,23 +1382,23 @@
           }
         },
         {
-          "name": "Within 50 km of Porto",
+          "name": "Books within 1 km of me",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{URL}}api/v1/workshops/within/50/center/41.1579,-8.6291/unit/km",
+              "raw": "{{URL}}api/v1/books/within/1/center/33.9008,35.4806/unit/km",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops",
+                "books",
                 "within",
-                "50",
+                "1",
                 "center",
-                "41.1579,-8.6291",
+                "33.9008,35.4806",
                 "unit",
                 "km"
               ]
@@ -1257,23 +1407,23 @@
           }
         },
         {
-          "name": "Within 120 km of Porto",
+          "name": "Books within 5 km of me",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{URL}}api/v1/workshops/within/120/center/41.1579,-8.6291/unit/km",
+              "raw": "{{URL}}api/v1/books/within/5/center/33.9008,35.4806/unit/km",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops",
+                "books",
                 "within",
-                "120",
+                "5",
                 "center",
-                "41.1579,-8.6291",
+                "33.9008,35.4806",
                 "unit",
                 "km"
               ]
@@ -1282,21 +1432,21 @@
           }
         },
         {
-          "name": "Distances from Porto (km)",
+          "name": "Distances from me (km)",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{URL}}api/v1/workshops/distances/41.1579,-8.6291/unit/km",
+              "raw": "{{URL}}api/v1/books/distances/33.9008,35.4806/unit/km",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops",
+                "books",
                 "distances",
-                "41.1579,-8.6291",
+                "33.9008,35.4806",
                 "unit",
                 "km"
               ]
@@ -1305,21 +1455,21 @@
           }
         },
         {
-          "name": "Distances from Lisbon (miles)",
+          "name": "Distances from Bourj Hammoud (miles)",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{URL}}api/v1/workshops/distances/38.7223,-9.1393/unit/mi",
+              "raw": "{{URL}}api/v1/books/distances/33.8930,35.5410/unit/mi",
               "host": [
                 "{{URL}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "workshops",
+                "books",
                 "distances",
-                "38.7223,-9.1393",
+                "33.8930,35.5410",
                 "unit",
                 "mi"
               ]
